@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Triage Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Ticket Triage Assistant</h1>
+  <p class="sub">Paste a ticket or upload a CSV. Everything runs on this machine, with no AI service involved.</p>
+</header>
+
+<main>
+  <section class="panel input-panel" aria-labelledby="in-h">
+    <h2 id="in-h">New ticket</h2>
+    <label for="subject">Subject (optional)</label>
+    <input id="subject" type="text" maxlength="200" placeholder="e.g. Charged twice for March">
+    <label for="ticket-text">Ticket text</label>
+    <textarea id="ticket-text" maxlength="2000" rows="7" placeholder="Hi, I was charged twice for my March subscription. Please refund one payment today, this is urgent. Order #10482"></textarea>
+    <div class="row between">
+      <span class="hint" id="counter">0 / 2,000 characters</span>
+      <span class="hint">Input is capped at 2,000 characters</span>
+    </div>
+    <div class="row">
+      <button id="triage-btn" class="primary">Triage ticket</button>
+      <button id="sample-btn">Load sample tickets</button>
+      <button id="clear-btn" class="quiet">Clear all</button>
+    </div>
+    <div id="dropzone" class="drop" tabindex="0" role="button" aria-label="Upload tickets CSV">
+      <strong>Drop tickets.csv here</strong>
+      <span>or click to choose a file. Columns: id, subject, body</span>
+      <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel result-panel" aria-labelledby="res-h">
+    <h2 id="res-h">Result</h2>
+    <div id="result-empty" class="empty">Triage a ticket and the category, priority, team and a drafted reply will show up here.</div>
+    <div id="result" hidden>
+      <div class="tagline">
+        <div id="r-prio" class="tag-big"></div>
+        <div>
+          <div class="ticket-id" id="r-id"></div>
+          <div class="chips">
+            <span class="chip" id="r-cat"></span>
+            <span class="chip" id="r-sent"></span>
+          </div>
+        </div>
+      </div>
+      <p class="route">Route to: <strong id="r-team"></strong> <span class="hint" id="r-conf"></span></p>
+      <p class="hint" id="r-signals"></p>
+      <label for="r-reply">Drafted reply</label>
+      <textarea id="r-reply" rows="8" readonly></textarea>
+      <div class="row">
+        <button id="copy-btn" class="primary">Copy reply</button>
+        <button id="edit-btn">Edit</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel dash" aria-labelledby="dash-h">
+    <div class="row between">
+      <h2 id="dash-h">Ticket volume by category and urgency</h2>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="Stacked bar chart of tickets per category, split by priority" role="img"></canvas></div>
+    <p id="chart-empty" class="empty" hidden>No tickets yet. Load the samples to see the dashboard.</p>
+  </section>
+
+  <section class="panel log" aria-labelledby="log-h">
+    <div class="row between wrap">
+      <h2 id="log-h">All tickets</h2>
+      <div class="filters">
+        <label class="inline">Category <select id="f-cat"><option value="">All</option></select></label>
+        <label class="inline">Priority <select id="f-prio"><option value="">All</option></select></label>
+        <label class="inline">Team <select id="f-team"><option value="">All</option></select></label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Subject / text</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Team</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="rows-empty" class="empty" hidden>No tickets match these filters.</p>
+  </section>
+</main>
+
+<script src="/static/chart.umd.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

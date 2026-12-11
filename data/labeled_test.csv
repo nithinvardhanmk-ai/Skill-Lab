@@ -1,0 +1,21 @@
+id,subject,body,category,priority,sentiment,team
+2001,Double billing,I see two identical charges of $29.99 on my card statement for the same order. Can you please refund the extra one?,Billing,P2,Neutral,Payments team
+2002,App won't open,Since this morning the app crashes immediately after the splash screen. I've restarted my phone and it didn't help.,Bug report,P2,Neutral,Engineering
+2003,Reset link expired,The password reset link I got has already expired. Can you send a new one?,Account,P3,Neutral,Account support
+2004,Cold pizza,My pizza was delivered cold and 45 minutes late. Really disappointed with this order #3321.,Order issue,P3,Frustrated,Fulfilment team
+2005,Unknown login,I got an alert about a login from another country. I didn't do this. Someone has accessed my account!,Account,P1,Frustrated,Security team
+2006,Add Apple Pay,Would be great if you could add Apple Pay as a payment option.,Feature request,P4,Neutral,Product team
+2007,Thanks!,"Thank you so much for helping me with my refund, the agent was wonderful.",Other,P4,Positive,General support
+2008,Refund still pending,I returned my shoes two weeks ago and the refund is still not showing. Third time I'm writing to you about this. This is ridiculous.,Billing,P2,Angry,Payments team
+2009,Checkout error,I get 'Something went wrong' when I try to place an order. It's been happening all afternoon.,Bug report,P2,Neutral,Engineering
+2010,Wrong address,I entered the wrong delivery address for order #9917. Can you update it before it ships?,Order issue,P2,Neutral,Fulfilment team
+2011,How to change plan,How do I upgrade my plan to the annual one?,Billing,P4,Neutral,Payments team
+2012,"Money debited, no service","₹1,499 was debited from my account but my premium plan is not active. Please resolve this urgently.",Billing,P2,Frustrated,Payments team
+2013,Website very slow,The dashboard takes more than a minute to load lately. Not critical but quite annoying.,Bug report,P4,Frustrated,Engineering
+2014,Allergy concern,The wrap I received contained peanuts even though I marked a nut allergy. My son had a reaction.,Order issue,P1,Frustrated,Fulfilment team
+2015,Update phone number,Please update the phone number on my account to 98765 43210.,Account,P3,Neutral,Account support
+2016,Missing parcel,My parcel shows delivered but I never got it. Nobody was home. This is the worst service ever!,Order issue,P2,Angry,Fulfilment team
+2017,Scheduling idea,Could you please add a way to schedule orders in advance? That would be really helpful.,Feature request,P4,Neutral,Product team
+2018,Cannot sign in,I can't sign in; it says my account is suspended but I haven't done anything wrong. I need this fixed today.,Account,P2,Frustrated,Account support
+2019,Payment page glitch,The payment page shows the button twice and sometimes does not respond. Just letting you know.,Bug report,P3,Neutral,Engineering
+2020,Unauthorised charge,There is a charge from your company on my statement that I never authorised. I want it reversed right away and I'm considering contacting my bank.,Billing,P1,Angry,Payments team
